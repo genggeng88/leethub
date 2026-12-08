@@ -1,16 +1,16 @@
 class Solution {
     public int numSubarraysWithSum(int[] nums, int goal) {
-        Map<Integer, Integer> map = new HashMap<>();     // prefixSum, cnt
-        int n = nums.length, prefixSum = 0, cnt = 0;
-        map.put(0, 1);
-        for (int i = 0; i < n; i++) {
+        int i = 0, n = nums.length, prefixSum = 0, cnt = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+        while (i < n) {
             prefixSum += nums[i];
-            if (map.containsKey(prefixSum - goal)) {
-                cnt += map.get(prefixSum - goal);
+            cnt += map.getOrDefault(prefixSum - goal, 0);
+            if (prefixSum == goal) {
+                cnt++;
             }
             map.put(prefixSum, map.getOrDefault(prefixSum, 0) + 1);
+            i++;
         }
-
         return cnt;
     }
 }
